@@ -36,7 +36,8 @@ export const AllPlans: Story = {
   parameters: { frameWidth: 1200 },
   render: (args) => (
     <div className="@container">
-      <div className="grid gap-6 @4xl:grid-cols-3">
+      {/* plan-grid: hovering or focusing a card hands it the highlight from the yearly plan (globals.css). */}
+      <div className="plan-grid grid gap-6 @4xl:grid-cols-3">
         <PlanCard {...args} plan={plansEn.monthly} />
         <PlanCard {...args} plan={plansEn.yearly} />
         <PlanCard {...args} plan={plansEn.plus} />
