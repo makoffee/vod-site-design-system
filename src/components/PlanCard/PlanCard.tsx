@@ -6,6 +6,9 @@ import { Button } from "../Button/Button";
 import { Pill } from "../_shared/Pill";
 import type { Plan, PlanId } from "../_shared/plans";
 
+/** Header artwork every plan (monthly, yearly, plus) shows until a screen passes its own. */
+export const planCardPlaceholderImage = "/images/placeholder/seventh-seal.webp";
+
 export interface PlanCardProps {
   /**
    * The plan to show (name, price, period, badge, features, CTA label, highlighted). Content, not copy in the
@@ -15,7 +18,7 @@ export interface PlanCardProps {
   plan: Plan;
   /** Called with the plan id when the card or its CTA button is pressed. */
   onSelect?: (plan: PlanId) => void;
-  /** Artwork for the 384 × 199 header. None ships by default. */
+  /** Artwork for the 384 × 199 header. Defaults to the placeholder still (/images/placeholder/seventh-seal.webp). */
   imageSrc?: string;
   /** Alt text of imageSrc (default "", decorative). */
   imageAlt?: string;
@@ -31,7 +34,7 @@ export interface PlanCardProps {
  * Use for: a single plan offer with its CTA; SubscriptionPlans lays out all three.
  * Not for: the chosen plan summary in signup/checkout (use ProductCard); the full plan picker (use SubscriptionPlans).
  */
-export function PlanCard({ plan, onSelect, imageSrc, imageAlt = "", pricePosition = "top", className }: PlanCardProps) {
+export function PlanCard({ plan, onSelect, imageSrc = planCardPlaceholderImage, imageAlt = "", pricePosition = "top", className }: PlanCardProps) {
   const price = (
     <p className="flex items-start gap-1.5 text-white">
       <span className="text-[30px] leading-9 font-bold tracking-[-0.75px]">{plan.price}</span>
@@ -47,8 +50,8 @@ export function PlanCard({ plan, onSelect, imageSrc, imageAlt = "", pricePositio
       onClick={() => onSelect?.(plan.id)}
       className={cn("plan-card flex w-full flex-col overflow-hidden rounded-2xl border-2 border-sooner-primary", className)}
     >
-      <div className={cn("relative aspect-[384/199] w-full", !imageSrc && "bg-white/5")}>
-        {imageSrc && <Image src={imageSrc} alt={imageAlt} fill sizes="(min-width: 1024px) 384px, 100vw" className="object-cover" />}
+      <div className="relative aspect-[384/199] w-full">
+        <Image src={imageSrc} alt={imageAlt} fill sizes="(min-width: 1024px) 384px, 100vw" className="object-cover" />
       </div>
       <div className="flex flex-1 flex-col gap-4 p-6">
         <div className="flex items-center justify-between gap-4">
